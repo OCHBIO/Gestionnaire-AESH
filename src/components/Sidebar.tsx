@@ -19,6 +19,7 @@ import {
   Calendar,
   Key,
   FileSpreadsheet,
+  Download,
 } from 'lucide-react';
 import { ActiveTab } from '../types';
 import { User } from 'firebase/auth';
@@ -346,6 +347,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span>Rentrée Scolaire (Annuelle)</span>
                 </button>
               )}
+
+              <a
+                href="/source-code-gestion-aesh.zip"
+                download="source-code-gestion-aesh.zip"
+                className="w-full flex items-center justify-center gap-2 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700 transition-colors cursor-pointer shadow-xs"
+                title="Télécharger l'archive ZIP complète du code source (pour export GitHub ou déploiement)"
+              >
+                <Download className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Exporter le Code Source (.ZIP)</span>
+              </a>
 
               <button
                 onClick={onSeedDemo}
