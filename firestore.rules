@@ -1,0 +1,140 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email == 'chafai.omar.co@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Establishments
+    match /establishments/{establishmentId} {
+      allow read: if true;
+      allow create: if isValidId(establishmentId) &&
+        incoming().name is string && incoming().name.size() > 0 && incoming().name.size() <= 100 &&
+        incoming().type in ['ecole_maternelle', 'ecole_elementaire', 'college', 'lycee', 'autre'];
+      allow update: if isValidId(establishmentId) &&
+        incoming().name is string && incoming().name.size() > 0 && incoming().name.size() <= 100 &&
+        incoming().type in ['ecole_maternelle', 'ecole_elementaire', 'college', 'lycee', 'autre'];
+      allow delete: if isValidId(establishmentId);
+    }
+
+    // AESH members
+    match /aesh_members/{aeshId} {
+      allow read: if true;
+      allow create: if isValidId(aeshId) &&
+        incoming().firstName is string && incoming().firstName.size() > 0 && incoming().firstName.size() <= 80 &&
+        incoming().lastName is string && incoming().lastName.size() > 0 && incoming().lastName.size() <= 80 &&
+        incoming().contractHours is number && incoming().contractHours >= 0 &&
+        incoming().status in ['actif', 'conge', 'formation', 'inactif'];
+      allow update: if isValidId(aeshId) &&
+        incoming().firstName is string && incoming().firstName.size() > 0 && incoming().firstName.size() <= 80 &&
+        incoming().lastName is string && incoming().lastName.size() > 0 && incoming().lastName.size() <= 80 &&
+        incoming().contractHours is number && incoming().contractHours >= 0 &&
+        incoming().status in ['actif', 'conge', 'formation', 'inactif'];
+      allow delete: if isValidId(aeshId);
+    }
+
+    // Students
+    match /students/{studentId} {
+      allow read: if true;
+      allow create: if isValidId(studentId) &&
+        incoming().firstName is string && incoming().firstName.size() > 0 && incoming().firstName.size() <= 80 &&
+        incoming().lastName is string && incoming().lastName.size() > 0 && incoming().lastName.size() <= 80 &&
+        incoming().classLevel is string && incoming().classLevel.size() <= 50 &&
+        incoming().mdphHours is number && incoming().mdphHours >= 0;
+      allow update: if isValidId(studentId) &&
+        incoming().firstName is string && incoming().firstName.size() > 0 && incoming().firstName.size() <= 80 &&
+        incoming().lastName is string && incoming().lastName.size() > 0 && incoming().lastName.size() <= 80 &&
+        incoming().classLevel is string && incoming().classLevel.size() <= 50 &&
+        incoming().mdphHours is number && incoming().mdphHours >= 0;
+      allow delete: if isValidId(studentId);
+    }
+
+    // Teachers
+    match /teachers/{teacherId} {
+      allow read: if true;
+      allow create: if isValidId(teacherId) &&
+        incoming().firstName is string && incoming().firstName.size() > 0 && incoming().firstName.size() <= 80 &&
+        incoming().lastName is string && incoming().lastName.size() > 0 && incoming().lastName.size() <= 80;
+      allow update: if isValidId(teacherId) &&
+        incoming().firstName is string && incoming().firstName.size() > 0 && incoming().firstName.size() <= 80 &&
+        incoming().lastName is string && incoming().lastName.size() > 0 && incoming().lastName.size() <= 80;
+      allow delete: if isValidId(teacherId);
+    }
+
+    // Assignments
+    match /assignments/{assignmentId} {
+      allow read: if true;
+      allow create: if isValidId(assignmentId) &&
+        incoming().studentId is string && incoming().studentId.size() <= 128 &&
+        incoming().aeshId is string && incoming().aeshId.size() <= 128 &&
+        incoming().dayOfWeek in ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'] &&
+        incoming().startTime is string && incoming().startTime.size() <= 10 &&
+        incoming().endTime is string && incoming().endTime.size() <= 10;
+      allow update: if isValidId(assignmentId) &&
+        incoming().studentId is string && incoming().studentId.size() <= 128 &&
+        incoming().aeshId is string && incoming().aeshId.size() <= 128 &&
+        incoming().dayOfWeek in ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'] &&
+        incoming().startTime is string && incoming().startTime.size() <= 10 &&
+        incoming().endTime is string && incoming().endTime.size() <= 10;
+      allow delete: if isValidId(assignmentId);
+    }
+
+    // Absences
+    match /absences/{absenceId} {
+      allow read: if true;
+      allow create: if isValidId(absenceId) &&
+        incoming().personType in ['aesh', 'student'] &&
+        incoming().personId is string && incoming().personId.size() <= 128 &&
+        incoming().status in ['declaree', 'justifiee', 'remplacee'];
+      allow update: if isValidId(absenceId) &&
+        incoming().personType in ['aesh', 'student'] &&
+        incoming().personId is string && incoming().personId.size() <= 128 &&
+        incoming().status in ['declaree', 'justifiee', 'remplacee'];
+      allow delete: if isValidId(absenceId);
+    }
+
+    // School Events & Banalisation
+    match /school_events/{eventId} {
+      allow read: if true;
+      allow create: if isValidId(eventId) &&
+        incoming().title is string && incoming().title.size() > 0 && incoming().title.size() <= 120 &&
+        incoming().eventType in ['brevet_blanc', 'dnb', 'bac', 'pedagogique', 'conseil', 'vacances', 'autre'] &&
+        incoming().period in ['all_day', 'morning', 'afternoon', 'custom_hours'];
+      allow update: if isValidId(eventId) &&
+        incoming().title is string && incoming().title.size() > 0 && incoming().title.size() <= 120 &&
+        incoming().eventType in ['brevet_blanc', 'dnb', 'bac', 'pedagogique', 'conseil', 'vacances', 'autre'] &&
+        incoming().period in ['all_day', 'morning', 'afternoon', 'custom_hours'];
+      allow delete: if isValidId(eventId);
+    }
+
+    // Test connection doc
+    match /test/{docId} {
+      allow read: if true;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AESH Manager - Gestion des Emplois du Temps",
+  "description": "Application de gestion des emplois du temps, plannings et affectations AESH, élèves, professeurs et établissements scolaires.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* Hide print container from screen display */
+#printable-schedule-area {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 4mm 5mm;
+  }
+
+  /* Hide screen-only chrome, headers, sidebars, buttons, banners, and modals */
+  header,
+  aside,
+  nav,
+  button,
+  .no-print,
+  #app-sidebar,
+  #app-header,
+  .pwa-banner,
+  .toast-container,
+  .schedule-screen-view {
+    display: none !important;
+  }
+
+  /* Reset all parent wrappers to natural flow without constraints */
+  html,
+  body,
+  #root,
+  #root > div,
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    position: static !important;
+    float: none !important;
+  }
+
+  /* Display printable area in 100% natural flow with calibrated print zoom */
+  #printable-schedule-area {
+    display: block !important;
+    visibility: visible !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: #0f172a !important;
+    zoom: 0.83;
+  }
+
+  #printable-schedule-area * {
+    visibility: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-break-inside-avoid {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  table {
+    page-break-inside: auto;
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  table td {
+    vertical-align: top !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    page-break-after: auto;
+  }
+}
+
+/* Ensure table cells allow full height children and align strictly to top */
+table td {
+  vertical-align: top !important;
+}
+
+
+
+/* Barre de défilement vertical pour toute la page et les fenêtres modales */
+html {
+  scrollbar-color: #047857 #e2e8f0;
+  scrollbar-width: auto;
+}
+
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-left: 1px solid #cbd5e1;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #047857;
+  border-radius: 8px;
+  border: 2px solid #f1f5f9;
+  min-height: 40px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #065f46;
+}
+
+/* Barre de défilement vertical personnalisée, toujours visible et continue */
+.custom-modal-scrollbar {
+  overflow-y: scroll !important;
+  scrollbar-gutter: stable !important;
+  scrollbar-width: auto !important;
+  scrollbar-color: #047857 #e2e8f0 !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.custom-modal-scrollbar::-webkit-scrollbar {
+  width: 14px !important;
+  height: 14px !important;
+  display: block !important;
+  -webkit-appearance: none !important;
+}
+
+.custom-modal-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9 !important;
+  border-left: 2px solid #cbd5e1 !important;
+}
+
+.custom-modal-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #047857 !important;
+  border-radius: 8px !important;
+  border: 2px solid #f1f5f9 !important;
+  min-height: 40px !important;
+}
+
+.custom-modal-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #065f46 !important;
+}
+

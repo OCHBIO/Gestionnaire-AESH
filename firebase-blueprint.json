@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "Establishment": {
+      "title": "Establishment",
+      "description": "Educational institution (School, Middle school, High school, PIAL)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "type": { "type": "string", "enum": ["ecole_maternelle", "ecole_elementaire", "college", "lycee", "autre"] },
+        "address": { "type": "string", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 100 },
+        "postalCode": { "type": "string", "maxLength": 10 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 100 },
+        "directorName": { "type": "string", "maxLength": 100 },
+        "pialName": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "type"]
+    },
+    "Aesh": {
+      "title": "Aesh",
+      "description": "AESH companion personnel record",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string", "maxLength": 80 },
+        "lastName": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "contractHours": { "type": "number" },
+        "status": { "type": "string", "enum": ["actif", "conge", "formation", "inactif"] },
+        "establishmentIds": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["firstName", "lastName", "contractHours", "status"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student receiving AESH support",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string", "maxLength": 80 },
+        "lastName": { "type": "string", "maxLength": 80 },
+        "birthDate": { "type": "string", "maxLength": 20 },
+        "classLevel": { "type": "string", "maxLength": 50 },
+        "establishmentId": { "type": "string", "maxLength": 128 },
+        "mdphHours": { "type": "number" },
+        "specialNeeds": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["firstName", "lastName", "classLevel", "establishmentId", "mdphHours"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teacher of a class",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string", "maxLength": 80 },
+        "lastName": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "establishmentId": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["firstName", "lastName", "establishmentId"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Weekly schedule slot assigning an AESH to a student and teacher",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "aeshId": { "type": "string", "maxLength": 128 },
+        "establishmentId": { "type": "string", "maxLength": 128 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "dayOfWeek": { "type": "string", "enum": ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"] },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "room": { "type": "string", "maxLength": 50 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["studentId", "aeshId", "establishmentId", "dayOfWeek", "startTime", "endTime"]
+    },
+    "Absence": {
+      "title": "Absence",
+      "description": "Absence declaration and replacement tracking",
+      "type": "object",
+      "properties": {
+        "personType": { "type": "string", "enum": ["aesh", "student"] },
+        "personId": { "type": "string", "maxLength": 128 },
+        "personName": { "type": "string", "maxLength": 160 },
+        "startDate": { "type": "string", "maxLength": 25 },
+        "endDate": { "type": "string", "maxLength": 25 },
+        "reason": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["declaree", "justifiee", "remplacee"] },
+        "replacementAeshId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["personType", "personId", "personName", "startDate", "endDate", "reason", "status"]
+    },
+    "SchoolEvent": {
+      "title": "SchoolEvent",
+      "description": "Institutional event (Brevet blanc, DNB, Bac, journée banalisée) causing cancelled classes",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 120 },
+        "eventType": { "type": "string", "enum": ["brevet_blanc", "dnb", "bac", "pedagogique", "conseil", "vacances", "autre"] },
+        "establishmentId": { "type": "string", "maxLength": 128 },
+        "startDate": { "type": "string", "maxLength": 25 },
+        "endDate": { "type": "string", "maxLength": 25 },
+        "period": { "type": "string", "enum": ["all_day", "morning", "afternoon", "custom_hours"] },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "targetClassLevels": { "type": "array" },
+        "description": { "type": "string", "maxLength": 500 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["title", "eventType", "establishmentId", "startDate", "endDate", "period"]
+    }
+  },
+  "firestore": {
+    "/establishments/{establishmentId}": {
+      "schema": { "$ref": "#/entities/Establishment" },
+      "description": "Collection of schools and educational establishments"
+    },
+    "/aesh_members/{aeshId}": {
+      "schema": { "$ref": "#/entities/Aesh" },
+      "description": "Collection of AESH personnel and contracts"
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Collection of accompanied students"
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Collection of teachers"
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/Assignment" },
+      "description": "Collection of weekly schedule assignment slots"
+    },
+    "/absences/{absenceId}": {
+      "schema": { "$ref": "#/entities/Absence" },
+      "description": "Collection of absences and replacement requests"
+    },
+    "/school_events/{eventId}": {
+      "schema": { "$ref": "#/entities/SchoolEvent" },
+      "description": "Collection of institutional school events and banalisée days"
+    }
+  }
+}
